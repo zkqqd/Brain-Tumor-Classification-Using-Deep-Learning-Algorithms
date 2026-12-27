@@ -21,17 +21,12 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-# Tự động tìm thư mục gốc chứa preprocess.py (chạy được dù đặt ở root hay trong app/)
 CURRENT_FILE = Path(__file__).resolve()
-PROJECT_ROOT = (
-    CURRENT_FILE.parent
-    if (CURRENT_FILE.parent / "preprocess.py").exists()
-    else CURRENT_FILE.parent.parent
-)
+PROJECT_ROOT = CURRENT_FILE.parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-import preprocess as pp  # noqa: E402
+from src import preprocess as pp
 
 MODELS_DIR = PROJECT_ROOT / "models"
 DATA_DIR = PROJECT_ROOT / "data"
